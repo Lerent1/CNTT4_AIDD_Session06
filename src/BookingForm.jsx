@@ -8,7 +8,7 @@ export default function BookingForm({rooms, initialRoomId, initialDate, onBooked
     title: '',
     date: initialDate,
     startTime: '09:00',
-    endTime: '11:00',
+    endTime: '10:00',
   });
   const [message, setMessage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -24,7 +24,7 @@ export default function BookingForm({rooms, initialRoomId, initialDate, onBooked
   const submit = async (event) => {
     event.preventDefault();
     if (form.endTime <= form.startTime) {
-      setMessage({type: 'error', text: 'Giờ kết thúc phải sau giờ bắt đầu.'});
+      setMessage({type: 'error', text: 'Giờ kết thúc phải bắt đầu.'});
       return;
     }
 
